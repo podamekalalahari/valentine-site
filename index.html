@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff6b9d, #ffa07a, #ff9a9e, #fad0c4);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  background-attachment: fixed;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 0;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  text-align: center;
+  position: relative;
+  animation: fadeIn 1s ease;
+  padding: 20px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.page { 
+  display: none; 
+  animation: pageSlide 0.6s ease;
+}
+
+@keyframes pageSlide {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page.active { 
+  display: block; 
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 72px;
+  font-weight: 400;
+  margin-bottom: 30px;
+  text-shadow: 4px 4px 8px rgba(0,0,0,0.3);
+  animation: bounce 2s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+h2 {
+  font-family: 'Pacifico', cursive;
+  font-size: 48px;
+  margin-bottom: 35px;
+  font-weight: 500;
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+}
+
+h3 {
+  font-size: 38px;
+  font-weight: 400;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+p {
+  font-size: 36px;
+  font-weight: 400;
+  margin-bottom: 40px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.btn {
+  padding: 24px 50px;
+  font-size: 26px;
+  font-weight: 500;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  margin: 15px;
+  min-width: 240px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn:hover {
+  transform: scale(1.1) rotate(-2deg);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+.choice {
+  background: white;
+  color: #ff4d6d;
+}
+
+.choice:hover {
+  background: #fff5f7;
+}
+
+.answer {
+  display: none;
+  margin-top: 35px;
+  font-size: 32px;
+  font-weight: 400;
+  background: rgba(255,255,255,0.2);
+  padding: 25px;
+  border-radius: 25px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  animation: answerPop 0.5s ease;
+}
+
+@keyframes answerPop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.next {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #ff4d6d;
+  color: white;
+  font-size: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(255,77,109,0.5);
+  animation: pulse 2s ease infinite;
+  z-index: 1000;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.next:hover {
+  background: #ff2d5d;
+  transform: scale(1.2) !important;
+}
+
+/* FIXED GALLERY SECTION */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 40px;
+  margin-bottom: 100px;
+  padding: 20px;
+}
+
+.gallery img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+  border: 5px solid white;
+  display: block;
+}
+
+.gallery img:hover {
+  transform: scale(1.08) rotate(2deg);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* PROPOSAL PAGE SPECIFIC STYLES */
+.proposal-title {
+  font-size: 56px !important;
+  margin-bottom: 20px !important;
+}
+
+.proposal-subtitle {
+  font-size: 28px !important;
+  margin-bottom: 30px !important;
+  font-weight: 400 !important;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+  font-size: 28px;
+  padding: 24px 50px;
+  min-width: 240px;
+}
+
+.yes:hover {
+  background: #ff2d5d;
+}
+
+.no {
+  background: white;
+  color: #ff4d6d;
+  position: absolute;
+  font-size: 28px;
+  padding: 24px 50px;
+}
+
+.no:hover {
+  background: #ffe0e6;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 36px;
+  animation: floatUp 6s linear forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes floatUp {
+  from { 
+    transform: translateY(0) rotate(0deg); 
+    opacity: 1; 
+  }
+  to { 
+    transform: translateY(-120vh) rotate(360deg); 
+    opacity: 0; 
+  }
+}
+
+/* Sparkles */
+.sparkle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  animation: sparkleAnim 2s ease forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes sparkleAnim {
+  0% { opacity: 1; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0); }
+}
+
+#final {
+  animation: finalReveal 1.5s ease;
+}
+
+@keyframes finalReveal {
+  0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    padding: 20px 0;
+  }
+  
+  h1 { font-size: 48px; }
+  h2 { font-size: 32px; }
+  h3 { font-size: 26px; }
+  p { font-size: 24px; }
+  .btn { font-size: 20px; padding: 18px 40px; min-width: 200px; }
+  .answer { font-size: 22px; }
+  
+  .proposal-title { font-size: 38px !important; }
+  .proposal-subtitle { font-size: 20px !important; }
+  
+  .gallery {
+    gap: 15px;
+    padding: 10px;
+  }
+  
+  .gallery img { 
+    width: 45%;
+    height: auto;
+    min-height: 200px;
+    max-height: 250px;
+  }
+  
+  .next {
+    width: 70px;
+    height: 70px;
+    font-size: 32px;
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .yes, .no {
+    font-size: 22px;
+    padding: 20px 40px;
+    min-width: 200px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>Oii! Bavaaaa.... ❤️</h1>
+  <h2>I made something special just for you 😌</h2>
+  <button class="btn next" onclick="nextPage()">❤️</button>
+</div>
+
+<!-- QUESTION 1 -->
+<div class="page">
+  <h2>Question 😌</h2>
+  <p>Who gets angry first?</p>
+  
+  <button class="btn choice" onclick="showAnswer('ans1')">You 😏</button>
+  <button class="btn choice" onclick="showAnswer('ans1')">Me 😌</button>
+  
+  <div id="ans1" class="answer">
+    Doesn't matter… we calm each other 🥰
+  </div>
+  
+  <button class="btn next" onclick="nextPage()">❤️</button>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="page">
+  <h2>Question 😍</h2>
+  <p>Who loves more?</p>
+  
+  <button class="btn choice" onclick="showAnswer('ans2')">You ❤️</button>
+  <button class="btn choice" onclick="showAnswer('ans2')">Me 💕</button>
+  
+  <div id="ans2" class="answer">
+    Love has no competition… it's equal & forever 💍
+  </div>
+  
+  <button class="btn next" onclick="nextPage()">❤️</button>
+</div>
+
+<!-- QUESTION 3 -->
+<div class="page">
+  <h2>Question 😜</h2>
+  <p>Who is luckier?</p>
+  
+  <button class="btn choice" onclick="showAnswer('ans3')">You 😎</button>
+  <button class="btn choice" onclick="showAnswer('ans3')">Me 🥰</button>
+  
+  <div id="ans3" class="answer">
+    Both of us… because we found each other 💖
+  </div>
+  
+  <button class="btn next" onclick="nextPage()">❤️</button>
+</div>
+
+<!-- QUESTION 4 -->
+<div class="page">
+  <h2>Question 😊</h2>
+  <p>Who is more romantic?</p>
+  
+  <button class="btn choice" onclick="showAnswer('ans4')">You 😏</button>
+  <button class="btn choice" onclick="showAnswer('ans4')">Me 😌</button>
+  
+  <div id="ans4" class="answer">
+    Both of us… in our own sweet ways 🥰
+  </div>
+  
+  <button class="btn next" onclick="nextPage()">❤️</button>
+</div>
+
+<!-- QUESTION 5 -->
+<div class="page">
+  <h2>Question 😍</h2>
+  <p>Who fell in love first?</p>
+  
+  <button class="btn choice" onclick="showAnswer('ans5')">You ❤️</button>
+  <button class="btn choice" onclick="showAnswer('ans5')">Me 💕</button>
+  
+  <div id="ans5" class="answer">
+    Exactly it's you....... 💍
+  </div>
+  
+  <button class="btn next" onclick="nextPage()">❤️</button>
+</div>
+
+<!-- PHOTOS -->
+<div class="page">
+  <h2>Our Memories 📸</h2>
+  
+  <div class="gallery">
+    <div class="photo-item">
+      <img src="photo1.jpeg" alt="Our First Photo">
+      <div class="photo-caption">Our First Photo 💕</div>
+    </div>
+    
+    <div class="photo-item">
+      <img src="photo2.jpeg" alt="Our First Meet">
+      <div class="photo-caption">Our First Meet 😍</div>
+    </div>
+    
+    <div class="photo-item">
+      <img src="photo3.jpeg" alt="Special Moment">
+      <div class="photo-caption">Together Moment 🥰</div>
+    </div>
+    
+    <div class="photo-item">
+      <img src="photo4.jpeg" alt="Forever Together">
+      <div class="photo-caption">First Diwali Together 💖</div>
+    </div>
+  </div>
+  
+  <button class="btn next" onclick="nextPage()">❤️</button>
+</div>
+
+<!-- PROPOSAL -->
+<div class="page">
+  <h1 class="proposal-title">Will you be my Valentine? 💖</h1>
+  <h2 class="proposal-subtitle">Dammu unte NO click chesi chudu.....hahahaha 💖</h2>
+  
+  <button class="btn yes" onclick="yesClicked()">YES 💘</button>
+  <button class="btn no" id="noBtn">NO 😝</button>
+  
+  <div id="noMsg" class="answer">
+    Since you are already my Valentine 😌<br>
+    choose YES only 💕
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="final">
+  <h1>💞 Happy Valentine's Day 💞</h1>
+  <h2>Sujith Bava ❤️</h2>
+  <h3>You are my forever 🥰💍</h3>
+</div>
+
+</div>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll(".page");
+
+function nextPage() {
+  pages[currentPage].classList.remove("active");
+  currentPage++;
+  pages[currentPage].classList.add("active");
+  createSparkles();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showAnswer(id) {
+  document.getElementById(id).style.display = "block";
+}
+
+function yesClicked() {
+  pages[currentPage].classList.remove("active");
+  document.getElementById("final").classList.add("active");
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  
+  // Burst of hearts!
+  for(let i = 0; i < 30; i++) {
+    setTimeout(() => createHeart(), i * 100);
+  }
+}
+
+// NO button run away 😈
+const noBtn = document.getElementById("noBtn");
+const noMsg = document.getElementById("noMsg");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 200);
+  const y = Math.random() * (window.innerHeight - 100);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noMsg.style.display = "block";
+});
+
+// Floating hearts 💕
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  const hearts = ["❤️", "💕", "💖", "💗", "💘", "💝"];
+  heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 800);
+
+// Sparkle effect
+function createSparkles() {
+  for(let i = 0; i < 15; i++) {
+    setTimeout(() => {
+      const sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+      sparkle.style.left = Math.random() * 100 + "vw";
+      sparkle.style.top = Math.random() * 100 + "vh";
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 2000);
+    }, i * 50);
+  }
+}
+</script>
+
+</body>
+</html>
